@@ -1,5 +1,5 @@
 // Makes the app open without internet. The network is tried first so updates arrive.
-const CACHE = 'fit90-v1';
+const CACHE = 'fit90-v2';
 const SHELL = [
   './', 'index.html', 'app.js', 'config.js', 'styles.css', 'manifest.webmanifest', 'icons/icon-192.png',
   'lib/data.js', 'lib/google.js', 'lib/plan.js', 'lib/profile.js', 'lib/nutrition.js', 'lib/diet.js',
