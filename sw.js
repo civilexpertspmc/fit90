@@ -1,5 +1,5 @@
 // Makes the app open without internet. The network is tried first so updates arrive.
-const CACHE = 'fit90-v2';
+const CACHE = 'fit90-v3';
 const SHELL = [
   './', 'index.html', 'app.js', 'config.js', 'styles.css', 'manifest.webmanifest', 'icons/icon-192.png',
   'lib/data.js', 'lib/google.js', 'lib/plan.js', 'lib/profile.js', 'lib/nutrition.js', 'lib/diet.js',
@@ -7,7 +7,7 @@ const SHELL = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL.map((file) => new Request(file, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (event) => {
@@ -24,7 +24,8 @@ self.addEventListener('fetch', (event) => {
   // Google requests carry private data and are never cached.
   if (request.method !== 'GET' || (!own && !photo)) return;
 
-  const fresh = () => fetch(request).then((response) => {
+  // no-cache asks the server whether a file changed, so an old copy is not reused.
+  const fresh = () => fetch(request, own ? { cache: 'no-cache' } : undefined).then((response) => {
     if (response.ok || response.type === 'opaque') {
       const copy = response.clone();
       caches.open(CACHE).then((cache) => cache.put(request, copy));

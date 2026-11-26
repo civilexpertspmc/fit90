@@ -189,7 +189,14 @@ function welcomeView() {
       h('p', {}, 'Your gym, food and water plan for the next 90 days.')),
     h('div', { class: 'steps3' },
       [['📝', 'Tell us about you'], ['⚡', 'Get your daily plan'], ['📈', 'Watch yourself improve']]
-        .map(([icon, text], i) => h('div', { class: 'card pop', vars: { '--i': String(i) } }, h('span', {}, icon), text))),
+        // These look tappable, so they are: each one leads into the setup.
+        .map(([icon, text], i) => h('button', {
+          type: 'button', class: 'card pop', vars: { '--i': String(i) },
+          onclick: () => {
+            startWizard();
+            if (i) toast('First, tell us about you 👇');
+          },
+        }, h('span', {}, icon), text, h('b', { 'aria-hidden': 'true' }, '›')))),
     h('button', { class: 'wide', onclick: startWizard }, 'Start my plan →'),
     clientId() && h('button', { class: 'wide ghost', onclick: connect }, 'I already have data in Google Drive'),
   ];
